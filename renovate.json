@@ -1,11 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "ignorePaths": ["clusters/**/flux-system/**", "infrastructure/configs/**"],
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/apps/prod-k3s-proxmox/.+\\.ya?ml$/"],
+      "managerFilePatterns": ["/apps/.+\\.ya?ml$/"],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s+tag:\\s*(?<currentValue>\\S+)"
       ]
@@ -20,8 +19,7 @@
   ],
   "flux": {
     "managerFilePatterns": [
-      "/apps/prod-k3s-proxmox/.+\\.ya?ml$/",
-      "/infrastructure/controllers/prod-k3s-proxmox/.+\\.ya?ml$/"
+      "/apps/.+\\.ya?ml$/"
     ]
   }
 }
