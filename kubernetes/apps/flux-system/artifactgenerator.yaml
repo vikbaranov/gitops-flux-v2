@@ -7,10 +7,10 @@ spec:
     - alias: repo
       kind: GitRepository
       name: flux-system
-  pathPattern: "@repo/apps/{namespace}/{app}"
+  pathPattern: "@repo/kubernets/apps/{namespace}/{app}"
   artifacts:
     - name: "{app}"
       originRevision: "@repo"
       copy:
-        - from: "@repo/apps/{namespace}/{app}/**"
-          to: "@artifact/apps/{namespace}/{app}/"
+        - from: "@repo/kubernets/apps/{namespace}/{app}/**"
+          to: "@artifact/kubernets/apps/{namespace}/{app}/"

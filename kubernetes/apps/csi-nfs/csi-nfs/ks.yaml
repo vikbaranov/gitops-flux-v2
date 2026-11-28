@@ -3,14 +3,14 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cilium
+  name: csi-nfs
 spec:
   interval: 1h
-  path: ./apps/cilium-system/cilium/app
+  path: ./kubernets/apps/csi-nfs/csi-nfs/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: cilium
+    name: csi-nfs
     namespace: flux-system
-  targetNamespace: cilium-system
+  targetNamespace: csi-nfs
   wait: true

@@ -6,7 +6,7 @@ metadata:
   name: topolvm
 spec:
   interval: 1h
-  path: ./apps/topolvm-system/topolvm/app
+  path: ./kubernets/apps/topolvm-system/topolvm/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

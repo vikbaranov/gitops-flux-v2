@@ -4,7 +4,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/apps/.+\\.ya?ml$/"],
+      "managerFilePatterns": ["/kubernets/apps/.+\\.ya?ml$/"],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s+tag:\\s*(?<currentValue>\\S+)"
       ]
@@ -19,7 +19,7 @@
   ],
   "flux": {
     "managerFilePatterns": [
-      "/apps/.+\\.ya?ml$/"
+      "/kubernets/apps/.+\\.ya?ml$/"
     ]
   }
 }
