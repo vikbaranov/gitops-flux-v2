@@ -4,3 +4,5 @@ resources:
   - helm-release.yaml
   - cloudflare-api-token.yaml
   - reference-grant.yaml
+  - cluster-certificate.yaml
+  - cluster-issuer.yaml
