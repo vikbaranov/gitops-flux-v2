@@ -7,7 +7,7 @@ spec:
     - name: int-gw
       namespace: cilium-system
   hostnames:
-    - vaultwarden.sleepfox.ru
+    - vaultwarden.apps.sleepfox.ru
   rules:
     - backendRefs:
         - name: vaultwarden

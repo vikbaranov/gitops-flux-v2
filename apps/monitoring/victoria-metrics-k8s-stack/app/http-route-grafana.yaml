@@ -7,7 +7,7 @@ spec:
     - name: int-gw
       namespace: cilium-system
   hostnames:
-    - grafana.sleepfox.ru
+    - grafana.apps.sleepfox.ru
   rules:
     - backendRefs:
         - name: victoria-metrics-k8s-stack-grafana

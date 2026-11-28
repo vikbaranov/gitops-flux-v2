@@ -7,7 +7,7 @@ spec:
     - name: int-gw
       namespace: cilium-system
   hostnames:
-    - immich.sleepfox.ru
+    - immich.apps.sleepfox.ru
   rules:
     - backendRefs:
         - name: immich-server

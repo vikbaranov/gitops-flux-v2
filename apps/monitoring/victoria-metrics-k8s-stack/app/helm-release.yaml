@@ -40,4 +40,4 @@ spec:
           - name: int-gw
             namespace: cilium-system
         hostnames:
-          - vm.sleepfox.ru
+          - vm.apps.sleepfox.ru

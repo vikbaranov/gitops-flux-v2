@@ -20,7 +20,7 @@ spec:
       namespace: cnpg-system
   values:
     timeZone: Europe/Moscow
-    domain: https://vaultwarden.sleepfox.ru
+    domain: https://vaultwarden.apps.sleepfox.ru
     database:
       type: postgresql
       existingSecret: vaultwarden-db-app
