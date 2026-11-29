@@ -3,5 +3,8 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: _
+  labels:
+    # Cilium agent needs privileged pods; Talos enforces "baseline" by default
+    pod-security.kubernetes.io/enforce: privileged
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled

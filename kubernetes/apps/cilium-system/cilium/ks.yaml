@@ -5,6 +5,9 @@ kind: Kustomization
 metadata:
   name: cilium
 spec:
+  # Gateway API CRDs must exist before Cilium enables its Gateway API controller
+  dependsOn:
+    - name: gateway-api-crds
   interval: 1h
   path: ./kubernets/apps/cilium-system/cilium/app
   prune: true
