@@ -7,3 +7,9 @@ nodes:
   - host: talos-01
     ip: 192.168.100.21
     role: control-plane
+  - host: talos-02
+    ip: 192.168.100.22
+    role: control-plane
+  - host: talos-03
+    ip: 192.168.100.23
+    role: control-plane
