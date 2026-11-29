@@ -1,0 +1,9 @@
+kubernetesVersion: 1.35.5
+talosVersion: 1.14.7
+clusterEndpoint: https://192.168.100.20:6443
+clusterName: lab
+
+nodes:
+  - host: talos-01
+    ip: 192.168.100.21
+    role: control-plane

@@ -8,3 +8,4 @@
 .env
 flux-deploy-key-prod*
 age.key
+talos/output/*

@@ -1,4 +1,6 @@
 creation_rules:
-  - path_regex: apps/.*\.yaml$
+  - path_regex: kubernetes/apps/.*\.yaml$
     encrypted_regex: ^(data|stringData)$
     age: age1w80auv3csedkn7dnx0dhkf09xuhgaughwngsrcs5w65u9m2m5qlqwck6f2
+  - path_regex: talos/.*\.yaml$
+    age: age1czdyydlu496ea2ray0lanehkxsrngd5s04gz5kvlgaqkhxlvmcaqlzre6e

@@ -1,0 +1,12 @@
+apiVersion: v1alpha1
+kind: ResolverConfig
+hostDNS:
+    enabled: true
+nameservers:
+  - address: 1.1.1.1
+    protocol: DoH
+    tlsServerName: cloudflare-dns.com
+  - address: 9.9.9.9
+    protocol: DoT
+    tlsServerName: dns.quad9.net
+  - address: 8.8.8.8
