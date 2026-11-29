@@ -3,14 +3,14 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: topolvm
+  name: local-path-provisioner
 spec:
   interval: 1h
-  path: ./kubernets/apps/topolvm-system/topolvm/app
+  path: ./kubernets/apps/local-path-storage/local-path-provisioner/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: topolvm
+    name: local-path-provisioner
     namespace: flux-system
-  targetNamespace: topolvm-system
+  targetNamespace: local-path-storage
   wait: true

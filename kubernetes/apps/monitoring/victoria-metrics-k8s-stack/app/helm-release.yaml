@@ -30,7 +30,7 @@ spec:
     vmsingle:
       spec:
         storage:
-          storageClassName: topolvm-provisioner
+          storageClassName: local-path
           resources:
             requests:
               storage: 3Gi

@@ -7,7 +7,7 @@ spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:18-standard-trixie
   storage:
     size: 5Gi
-    storageClass: topolvm-provisioner
+    storageClass: local-path
   postgresql:
     shared_preload_libraries:
       - "vchord.so"

@@ -7,7 +7,7 @@ spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:17.2
   storage:
     size: 3Gi
-    storageClass: topolvm-provisioner
+    storageClass: local-path
   bootstrap:
     initdb:
       database: vaultwarden
