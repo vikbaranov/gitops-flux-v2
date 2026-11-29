@@ -6,7 +6,7 @@ metadata:
   name: csi-nfs
 spec:
   interval: 1h
-  path: ./kubernets/apps/csi-nfs/csi-nfs/app
+  path: ./kubernetes/apps/csi-nfs/csi-nfs/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

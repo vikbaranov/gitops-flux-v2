@@ -6,7 +6,7 @@ metadata:
   name: cert-manager
 spec:
   interval: 1h
-  path: ./kubernets/apps/cert-manager/cert-manager/app
+  path: ./kubernetes/apps/cert-manager/cert-manager/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

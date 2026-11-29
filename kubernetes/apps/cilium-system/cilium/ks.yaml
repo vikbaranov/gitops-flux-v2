@@ -9,7 +9,7 @@ spec:
   dependsOn:
     - name: gateway-api-crds
   interval: 1h
-  path: ./kubernets/apps/cilium-system/cilium/app
+  path: ./kubernetes/apps/cilium-system/cilium/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

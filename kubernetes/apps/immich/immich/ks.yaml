@@ -6,7 +6,7 @@ metadata:
   name: immich
 spec:
   interval: 1h
-  path: ./kubernets/apps/immich/immich/app
+  path: ./kubernetes/apps/immich/immich/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

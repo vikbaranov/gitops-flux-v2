@@ -6,7 +6,7 @@ metadata:
   name: victoria-metrics-k8s-stack
 spec:
   interval: 1h
-  path: ./kubernets/apps/monitoring/victoria-metrics-k8s-stack/app
+  path: ./kubernetes/apps/monitoring/victoria-metrics-k8s-stack/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

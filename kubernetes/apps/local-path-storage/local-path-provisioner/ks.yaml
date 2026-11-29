@@ -6,7 +6,7 @@ metadata:
   name: local-path-provisioner
 spec:
   interval: 1h
-  path: ./kubernets/apps/local-path-storage/local-path-provisioner/app
+  path: ./kubernetes/apps/local-path-storage/local-path-provisioner/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
