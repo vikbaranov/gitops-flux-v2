@@ -1,6 +1,7 @@
 kubernetesVersion: 1.35.5
 talosVersion: 1.14.7
 clusterEndpoint: https://192.168.100.20:6443
+schematicId: "@schematic.yaml"
 clusterName: lab
 
 nodes:
