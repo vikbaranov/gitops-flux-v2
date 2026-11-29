@@ -5,6 +5,13 @@ kind: Kustomization
 metadata:
   name: immich
 spec:
+  dependsOn:
+    - name: gateway-api-crds
+      namespace: cilium-system
+    - name: cloudnative-pg
+      namespace: cnpg-system
+    - name: local-path-provisioner
+      namespace: local-path-storage
   interval: 1h
   path: ./kubernetes/apps/immich/immich/app
   prune: true

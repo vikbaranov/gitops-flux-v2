@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: cert-manager-issuers
+spec:
+  # cert-manager installs the Certificate/ClusterIssuer CRDs, gateway-api-crds the ReferenceGrant CRD
+  dependsOn:
+    - name: cert-manager
+    - name: gateway-api-crds
+      namespace: cilium-system
+  interval: 1h
+  path: ./kubernetes/apps/cert-manager/misc/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: cert-manager-issuers
+    namespace: flux-system
+  targetNamespace: cert-manager
+  wait: true
