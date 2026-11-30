@@ -12,7 +12,7 @@ spec:
     kind: GitRepository
     url: https://github.com/vikbaranov/gitops-flux-v2.git
     ref: refs/heads/main
-    path: kubernetes/apps
+    path: kubernetes
   components:
     - source-controller
     - kustomize-controller
