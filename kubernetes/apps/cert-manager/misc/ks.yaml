@@ -9,6 +9,8 @@ spec:
     - name: cert-manager
     - name: gateway-api-crds
       namespace: cilium-system
+  decryption:
+    provider: sops
   interval: 1h
   path: ./kubernetes/apps/cert-manager/misc/app
   prune: true
