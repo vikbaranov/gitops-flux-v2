@@ -14,3 +14,5 @@ spec:
       copy:
         - from: "@repo/kubernetes/apps/{namespace}/{app}/**"
           to: "@artifact/kubernetes/apps/{namespace}/{app}/"
+        - from: "@repo/kubernetes/components/**"
+          to: "@artifact/kubernetes/components/"
