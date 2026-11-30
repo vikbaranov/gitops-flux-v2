@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - secret.yaml
+  - objectstore.yaml
+  - scheduledbackup.yaml
+patches:
+  - target:
+      group: postgresql.cnpg.io
+      kind: Cluster
+    patch: |-
+      - op: add
+        path: /spec/plugins
+        value:
+          - name: barman-cloud.cloudnative-pg.io
+            isWALArchiver: true
+            parameters:
+              barmanObjectName: b2-store
+replacements:
+  - source:
+      group: postgresql.cnpg.io
+      kind: Cluster
+      fieldPath: metadata.name
+    targets:
+      - select:
+          kind: ScheduledBackup
+        fieldPaths:
+          - spec.cluster.name
