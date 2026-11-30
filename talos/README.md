@@ -84,8 +84,8 @@ Run all commands from `talos/` directory.
 
     ```bash
     helm upgrade --install flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator \
-  --namespace flux-system
-    kubectl apply -f kubernetes/apps/flux-system/flux-instance.yaml
+      --namespace flux-system
+    kubectl apply -f ../kubernetes/apps/flux-system/flux-instance.yaml
     ```
 
 11. Remove rendered configs:
