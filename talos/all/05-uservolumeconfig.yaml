@@ -4,4 +4,5 @@ name: local-path-provisioner
 provisioning:
   diskSelector:
     match: disk.dev_path == '/dev/sdb'
-  maxSize: 32GiB
+  minSize: 32GiB
+  grow: true
