@@ -5,8 +5,8 @@ kind: Kustomization
 metadata:
   name: immich
 spec:
-  components:
-    - ../../../../components/cnpg-backup
+  # components:
+  #   - ../../../../components/cnpg-backup
   dependsOn:
     - name: gateway-api-crds
       namespace: cilium-system
