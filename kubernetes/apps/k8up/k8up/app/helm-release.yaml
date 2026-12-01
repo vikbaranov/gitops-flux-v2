@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: k8up
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/k8up-io/k8up-chart/k8up
+      ref:
+        tag: 4.10.1
+  interval: 1h
+  releaseName: k8up
