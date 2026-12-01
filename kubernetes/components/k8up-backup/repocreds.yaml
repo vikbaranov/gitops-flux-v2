@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+    name: k8up-b2-creds
+stringData:
+    ACCESS_KEY_ID: ENC[AES256_GCM,data:ecpH6SLluzENpM8VAzxwV5CjsjKgWFXtNw==,iv:6VKJMj753wtsNZG/X4EA4LXjRt72PdhEF3qZpj/ELPM=,tag:VJHpIlF5Joa62+AEx+eG/w==,type:str]
+    ACCESS_SECRET_KEY: ENC[AES256_GCM,data:WnNuIkYD6HA6NBk14kWjOpacdigfLCepVpDfQTEBkw==,iv:I7g0HQRQAcbVp5jNKcwIlY569rNXzGbEAcDnlrkWK4Y=,tag:jlghL0GPkSXUaCZNuB/LuA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiK3VoQTQ3dXk3MlRUcnR4
+            aXdCb1dscGJZVGJRMHhQcEJOcktvZ005RW1ZCnlyUWhwMDNuVlFhOTdWWjI5a0hp
+            WWxHWitwTVd2NnQyNngremNiU1luYW8KLS0tIGZ5L0dNTC9obTJoUnplY1BwYTk5
+            T1VIRElHWSt0WEkvUEV1K1BDWm5MaDQKiL/F7Jc7nRWbDat9SpygNu6iLcKy/8W4
+            SNLPonScvoBiZobQq95AAQYh4KOrOcuL1xv1f7pflK5PkdMAZcgakA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1w80auv3csedkn7dnx0dhkf09xuhgaughwngsrcs5w65u9m2m5qlqwck6f2
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-01T18:24:03Z"
+    mac: ENC[AES256_GCM,data:lN6RHM/Nr8KQGy4kyso7mbNbRkJLlxaY1QUP3tmN72q8Sv7rP0WAxHwfZlH1m7zlmRUrF4PcR+RsG6+xQgDuKUILdKp9m4yXdq/5qFAJoNoZY2zlO1AHltR/8Ixup+o4F606eLNGgNMzsNGGdqI6ZjpEITxql8WO3hIqZgHgvRk=,iv:oCrTORcPVMLkVlvCrwLgHJpUNo2z1LWTfEvAL/uU/v8=,tag:F33BtH6C6CoutNML5AXYYA==,type:str]
+    version: 3.13.3
