@@ -21,6 +21,7 @@ metadata:
   name: gateway-api-crds
 spec:
   interval: 1h
+  timeout: 5m
   path: ./config/crd/standard
   # Never delete CRDs: that would delete every Gateway and Route in the cluster
   prune: false

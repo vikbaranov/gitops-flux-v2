@@ -6,6 +6,7 @@ metadata:
   name: cert-manager
 spec:
   interval: 1h
+  timeout: 5m
   path: ./kubernetes/apps/cert-manager/cert-manager/app
   prune: true
   sourceRef:

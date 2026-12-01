@@ -6,6 +6,7 @@ metadata:
   name: local-path-provisioner
 spec:
   interval: 1h
+  timeout: 5m
   path: ./kubernetes/apps/local-path-storage/local-path-provisioner/app
   prune: true
   sourceRef:

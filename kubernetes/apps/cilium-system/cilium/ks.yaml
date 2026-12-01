@@ -9,6 +9,7 @@ spec:
   dependsOn:
     - name: gateway-api-crds
   interval: 1h
+  timeout: 5m
   path: ./kubernetes/apps/cilium-system/cilium/app
   prune: true
   sourceRef:

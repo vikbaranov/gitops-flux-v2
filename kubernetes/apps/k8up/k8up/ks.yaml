@@ -11,6 +11,7 @@ spec:
   decryption:
     provider: sops
   interval: 1h
+  timeout: 5m
   path: ./kubernetes/apps/k8up/k8up/app
   prune: true
   sourceRef:
