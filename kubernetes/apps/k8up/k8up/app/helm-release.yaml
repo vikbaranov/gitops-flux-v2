@@ -19,3 +19,6 @@ spec:
     crds: CreateReplace
   upgrade:
     crds: CreateReplace
+  values:
+    k8up:
+      skipWithoutAnnotation: true
