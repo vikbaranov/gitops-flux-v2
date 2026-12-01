@@ -7,6 +7,7 @@ metadata:
 spec:
   components:
     - ../../../../components/cnpg-backup
+    - ../../../../components/k8up-backup
   dependsOn:
     - name: gateway-api-crds
       namespace: cilium-system
@@ -16,6 +17,10 @@ spec:
       namespace: local-path-storage
   decryption:
     provider: sops
+  postBuild:
+    substitute:
+      # the name of prefix in restic repo 
+      k8up_name: immich    
   interval: 1h
   timeout: 5m
   path: ./kubernetes/apps/immich/immich/app
