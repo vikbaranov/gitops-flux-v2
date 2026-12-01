@@ -37,13 +37,8 @@ spec:
         cpu: 50m
         memory: 150Mi
     storage:
-      data:
-        name: data
-        size: 1Gi
-        class: local-path
-        path: /data
-        keepPvc: true
-        accessMode: ReadWriteOnce
+      existingVolumeClaim:
+        claimName: vaultwarden-data
     securityContext:
       allowPrivilegeEscalation: false
       privileged: false
