@@ -18,7 +18,7 @@ spec:
   postBuild:
     substitute:
       # the name of prefix in restic repo 
-      k8up-name: vaultwarden
+      k8up_name: vaultwarden
   decryption:
     provider: sops
   interval: 1h
