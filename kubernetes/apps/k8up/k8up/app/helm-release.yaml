@@ -5,10 +5,17 @@ metadata:
   name: k8up
 spec:
   chart:
-    kind: OCIRepository
+    kind: HelmChart
     spec:
-      url: oci://ghcr.io/k8up-io/k8up-chart/k8up
-      ref:
-        tag: 4.10.1
+      chart: k8up
+      version: "4.10.1"
+      sourceRef:
+        kind: HelmRepository
+        name: k8up
+        namespace: k8up
   interval: 1h
   releaseName: k8up
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
