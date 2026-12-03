@@ -18,6 +18,8 @@ spec:
   values:
     global:
       env:
+        - name: AUTHENTIK_WEB__WORKERS
+          value: "1"
         - name: AUTHENTIK_SECRET_KEY
           valueFrom:
             secretKeyRef:
