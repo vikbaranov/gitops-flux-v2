@@ -1,0 +1,33 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: paperless
+spec:
+  components:
+    - ../../../../components/cnpg-backup
+    - ../../../../components/k8up-backup
+  dependsOn:
+    - name: gateway-api-crds
+      namespace: cilium-system
+    - name: cloudnative-pg
+      namespace: cnpg-system
+    - name: local-path-provisioner
+      namespace: local-path-storage
+  decryption:
+    provider: sops
+  postBuild:
+    substitute:
+      # the name of prefix in restic repo 
+      k8up_name: paperless    
+  interval: 1h
+  timeout: 5m
+  path: ./kubernetes/apps/paperless/paperless/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: paperless
+    namespace: flux-system
+  targetNamespace: paperless
+  wait: true

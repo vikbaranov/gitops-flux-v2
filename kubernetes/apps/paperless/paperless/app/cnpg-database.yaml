@@ -1,0 +1,11 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: paperless-database
+spec:
+  ensure: present
+  name: app
+  owner: app
+  databaseReclaimPolicy: retain
+  cluster:
+    name: paperless-database

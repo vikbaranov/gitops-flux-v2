@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: paperless
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/helmforgedev/helm/paperless-ngx
+      ref:
+        tag: 1.1.7
+  interval: 1h
+  releaseName: paperless
+  dependsOn:
+    - name: cloudnative-pg
+      namespace: cnpg-system
+  values:
+    fullnameOverride: paperless
+
+    paperless:
+      url: https://paperless.apps.sleepfox.ru
+      ocrLanguage: eng+rus+srp+srp_latn
+      extraEnv:
+        - name: PAPERLESS_ALLOWED_HOSTS
+          value: paperless.sleepfox.ru,paperless.apps.sleepfox.ru
+        - name: PAPERLESS_CSRF_TRUSTED_ORIGINS
+          value: https://paperless.sleepfox.ru,https://paperless.apps.sleepfox.ru
+        - name: PAPERLESS_CORS_ALLOWED_HOSTS
+          value: https://paperless.sleepfox.ru,https://paperless.apps.sleepfox.ru
+        # tesseract packs for languages not shipped in the image
+        - name: PAPERLESS_OCR_LANGUAGES
+          value: rus srp srp-latn
+
+    # CloudNativePG cluster from cnpg-cluster.yaml (secret <cluster>-app is created by CNPG)
+    database:
+      mode: external
+      external:
+        host: paperless-database-rw
+        port: 5432
+        name: app
+        username: app
+        existingSecret: paperless-database-app
+        existingSecretPasswordKey: password
+    postgresql:
+      enabled: false
+
+    # chart built-in Valkey; only a Celery broker/cache, no need to persist
+    valkey:
+      enabled: true
+      standalone:
+        persistence:
+          enabled: false
+
+    persistence:
+      data:
+        enabled: true
+        existingClaim: paperless-data
+      media:
+        enabled: true
+        existingClaim: paperless-media
+
+    # Start as root so s6-init can apt-install PAPERLESS_OCR_LANGUAGES,
+    # then it drops to USERMAP_UID/GID (1000) for the app processes.
+    podSecurityContext:
+      runAsUser: 0
+      runAsGroup: 0
+      runAsNonRoot: false
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities: null
+
+    # routing is done by http-route.yaml
+    gateway:
+      enabled: false
