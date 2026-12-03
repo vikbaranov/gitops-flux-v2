@@ -34,6 +34,8 @@ spec:
     l7Proxy: true
     gatewayAPI:
       enabled: true
+      # Trust one proxy hop (cloudflared) in front of the gateways
+      xffNumTrustedHops: 1
     envoy:
       enabled: true
     hubble:
