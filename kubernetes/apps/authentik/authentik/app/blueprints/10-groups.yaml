@@ -1,0 +1,17 @@
+version: 1
+metadata:
+  name: home-groups
+entries:
+  - model: authentik_core.group
+    identifiers:
+      name: immich-users
+  - model: authentik_core.group
+    identifiers:
+      name: immich-admins
+  - model: authentik_core.group
+    identifiers:
+      name: paperless-users
+  # superuser in Paperless (PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP)
+  - model: authentik_core.group
+    identifiers:
+      name: paperless-admins

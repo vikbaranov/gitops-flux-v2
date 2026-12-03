@@ -1,0 +1,45 @@
+version: 1
+metadata:
+  name: home-login-flow
+entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: home-google-source
+      required: true
+      
+  - model: authentik_flows.flow
+    id: flow
+    identifiers:
+      slug: home-login
+    attrs:
+      name: Home login
+      title: Sign in
+      designation: authentication
+      authentication: require_unauthenticated
+
+  - model: authentik_stages_identification.identificationstage
+    id: identification
+    identifiers:
+      name: home-identification
+    attrs:
+      user_fields: []
+      sources:
+        - !Find [authentik_sources_oauth.oauthsource, [slug, google]]
+      show_source_labels: true
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow
+      stage: !KeyOf identification
+      order: 10
+
+  - model: authentik_brands.brand
+    identifiers:
+      domain: auth.sleepfox.ru
+    attrs:
+      default: false
+      branding_title: Home
+      flow_authentication: !KeyOf flow
+      flow_invalidation: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+      flow_user_settings: !Find [authentik_flows.flow, [slug, default-user-settings-flow]]

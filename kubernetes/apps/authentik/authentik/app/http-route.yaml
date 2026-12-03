@@ -1,0 +1,14 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: authentik
+spec:
+  parentRefs:
+    - name: ext-gw
+      namespace: cilium-system
+  hostnames:
+    - auth.sleepfox.ru
+  rules:
+    - backendRefs:
+        - name: authentik-server
+          port: 80

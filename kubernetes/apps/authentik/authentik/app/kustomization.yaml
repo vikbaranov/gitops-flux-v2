@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - secret.yaml
+  - blueprint-users.yaml
+  - cnpg-cluster.yaml
+  - cnpg-database.yaml
+  - helm-release.yaml
+  - http-route.yaml
+# Non-sensitive blueprints. Mounted into the worker, which watches the
+# directory and re-applies a blueprint when its file changes.
+configMapGenerator:
+  - name: authentik-blueprints
+    files:
+      - blueprints/10-groups.yaml
+      - blueprints/20-google-source.yaml
+      - blueprints/30-login-flow.yaml
+      - blueprints/40-app-immich.yaml
+      - blueprints/41-app-paperless.yaml
+generatorOptions:
+  # the chart references the ConfigMap by its plain name
+  disableNameSuffixHash: true
