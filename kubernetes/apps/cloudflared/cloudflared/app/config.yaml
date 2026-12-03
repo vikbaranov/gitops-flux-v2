@@ -1,0 +1,12 @@
+# Tunnel ID is not a secret: tofu output / cloudflared tunnel list
+tunnel: dac5ee62-b95d-48cb-924e-7f77bccac45e
+credentials-file: /etc/cloudflared/creds/credentials.json
+metrics: 0.0.0.0:2000
+no-autoupdate: true
+# QUIC over UDP 7844, falls back to http2 if blocked
+protocol: auto
+
+ingress:
+  - hostname: "*.sleepfox.ru"
+    service: http://cilium-gateway-ext-gw.cilium-system.svc.cluster.local:80
+  - service: http_status:404

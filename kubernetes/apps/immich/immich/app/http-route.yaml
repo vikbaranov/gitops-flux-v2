@@ -6,8 +6,11 @@ spec:
   parentRefs:
     - name: int-gw
       namespace: cilium-system
+    - name: ext-gw
+      namespace: cilium-system
   hostnames:
-    - immich.apps.sleepfox.ru
+    - immich.apps.sleepfox.ru # LAN via int-gw
+    - immich.sleepfox.ru      # internet via cloudflared -> ext-gw
   rules:
     - backendRefs:
         - name: immich-server

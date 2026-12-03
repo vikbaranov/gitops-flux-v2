@@ -4,3 +4,4 @@ resources:
   - l2.yaml
   - helm-release.yaml
   - int-gw.yaml
+  - ext-gw.yaml
