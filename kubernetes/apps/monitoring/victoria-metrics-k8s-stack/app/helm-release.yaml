@@ -178,7 +178,7 @@ spec:
           - name: telegram
             telegram_configs:
               - bot_token_file: /etc/vm/secrets/alertmanager-telegram/bot_token
-                chat_id: 0 # TODO: Telegram chat ID
+                chat_id: -855473772
                 send_resolved: true
 
     defaultDashboards:
