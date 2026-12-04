@@ -11,13 +11,19 @@
     }
   ],
   "packageRules": [
-    {
-      "description": "Keep OCIRepository pins as tags, not tag@digest",
-      "matchManagers": ["flux"],
-      "pinDigests": true
-    }
+   {
+     "description": "Disable tracking immich by flux",
+     "matchManagers": ["flux"],
+     "matchFileNames": ["kubernetes/apps/immich/**"],
+     "enabled": false
+   }
   ],
   "flux": {
+    "managerFilePatterns": [
+      "/kubernetes/apps/.+\\.ya?ml$/"
+    ]
+  },
+  "kubernetes": {
     "managerFilePatterns": [
       "/kubernetes/apps/.+\\.ya?ml$/"
     ]
