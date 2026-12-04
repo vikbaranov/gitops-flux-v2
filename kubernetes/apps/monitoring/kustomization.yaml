@@ -3,4 +3,4 @@ kind: Kustomization
 namespace: monitoring
 resources:
   - namespace.yaml
-  # - victoria-metrics-k8s-stack/ks.yaml
+  - victoria-metrics-k8s-stack/ks.yaml

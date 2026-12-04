@@ -15,3 +15,10 @@ entries:
   - model: authentik_core.group
     identifiers:
       name: paperless-admins
+  - model: authentik_core.group
+    identifiers:
+      name: grafana-users
+  # Admin role in Grafana (role_attribute_path)
+  - model: authentik_core.group
+    identifiers:
+      name: grafana-admins

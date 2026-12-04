@@ -17,6 +17,7 @@ configMapGenerator:
       - blueprints/30-login-flow.yaml
       - blueprints/40-app-immich.yaml
       - blueprints/41-app-paperless.yaml
+      - blueprints/42-app-grafana.yaml
 generatorOptions:
   # the chart references the ConfigMap by its plain name
   disableNameSuffixHash: true

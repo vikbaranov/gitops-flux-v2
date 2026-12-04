@@ -10,6 +10,8 @@ spec:
       namespace: cilium-system
     - name: local-path-provisioner
       namespace: local-path-storage
+  decryption:
+    provider: sops
   interval: 1h
   timeout: 5m
   path: ./kubernetes/apps/monitoring/victoria-metrics-k8s-stack/app
