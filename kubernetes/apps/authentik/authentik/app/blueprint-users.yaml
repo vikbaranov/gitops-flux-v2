@@ -4,19 +4,19 @@ metadata:
     name: authentik-blueprint-users
 type: Opaque
 stringData:
-    users.yaml: ENC[AES256_GCM,data:LT4vfrMOyYZF9DvQCOxqsvxePGdHYCmihp/FQt3QJxlD8BpeduOFDHxCEUThLokkxNYCkSd4qHnCDtdofh9GrpfOggpn6L6acUWv/eV3LMcOZYgVIgm9RCHescNHTgItvIwQWlX+YlGge/q+HtJtORmZ6LwH/I1yBrZKprU0W269gWyaOPQdVMkJC+bpe5o4bNBlUdl5R3O8VQ5Pl8kB8flfMvVIGFqpNWxyiw/xKUB0J4dfQMzBwD6oxzphXNqwAxBJVO8cTavNRoHoGkAG4YdiRiA2DVMoUCM20RwV3e5E22C2v3Lp/X7v67o+pn6Yx0v/wjOP1298BjvWYE5HulOhUUv0mwkTh4GpAhMP4hLepLxUMi3phEQyjMwevmOeSCvKG2KvGk2sZ/ShNUAKo6KL/NCt7lFXgiw85C7oBmpz3kYwr3QuupfaThPVhc4rOfSC6G37U65u+02p0S6an4ZM85xoJDOOkyjx2BdErlc9sfgqkik7CUer9NXB+28FObEaE3FA4MwLKyJPcfUU2pPOzjvB+z8JD8mQ0cvyvDD0c7wXuYw6ZNGZUwgJlx0hOX1hJ7tUKufth8zSYamRzpDXntWVHIAaOp/UNPdC+SJitu+VqUDJfJmSZMhwSPl3I1yS5KnFTt3LO/dGIvkYnkn4kbdhjkk3Kd1tojW5f/aFvIt15wOXGPVnb28XsRqOiUrjH2meTmdxuHxawXGMCn6WZwv7QCOmWAk8QQ==,iv:Oqn32v7RZ7BmHeS9cbw6sALCtVeoiqsn9VKX3vJdyMo=,tag:lAB3+2Enft2EHtcSVuk1kg==,type:str]
+    users.yaml: ENC[AES256_GCM,data:BgSbYCwXQME2Afxm18Bu2uKkEH38vEXGrb48z517sCRE22qTWtgAVL7lpvvrrnmyxKaKhOiMHl8I46ld3FfXp7npSUotfXdgY4/bIX1qCar8/6Z19nDFcYXVzyrOUX6oepw6e2yqCZ/LBXp1UyVftl4Imum8gziguhOuNfop7CZm7vXVwMFBILKKP1whCxFym9KFWlaIDsnPel+kFJkSJ4DVLddG3MTd3gkXqL/RMvJ/rPTnepKReloNkEQP4fHCbY1cSfvYA5C9AK4WjgVrmkvQJzj4mEzPyAXtE2ZSS+DyV2v613zNz8g1ncMIe5qY5jZztvfYqYXJJmkHNLeBJp/sS/8q83qa9qD8Hrn4ZWPFlUlpaU+F3wYKqpP3HuTFxT1P7OZOxSTTZ5FOZJ0Ybe+H9sTtn7ofDPLAHxkiWkNHJk35BtJSoP/evwVZPbBK3gUC2xfDK1awMy20sc+j8v/tsvYoLOdryUiq4aBGAaSAyqKadPiuF4RNZXtzMwo3+hQzVhOtXTbAVmfp/B3EIHbwcBUnCnp/oE0jRfb2a8tCzOFAJzF+5uvWOpM7ezPV77ArZhJYQoBD9hiWzsau5EjPnPLOJ6Jkl+IZOVGjps6JaiffA6ZoYRk/zZxkzVXnpvxKnDy7lkrx4RT+nGLTxVdo2IqUx7DstYHkGCf2vLcJCLzO7ikOPEmD3fj4D3vx6DFkxB+U01m7amMdIsuC62fENVtn6Uk7GBYjYBxMlOUa8JEDelYrcdx02IAjcq/pW3hlV3WICEWO9nmzoCkHOa8r6jco3kwCXjxpSAtniQ/qfYIeOPa+CUc4/qS2dRG6IogoI7bvU7RAeN2V/fDCeOlHRzrmhUeS6dhYodzr1RsL1ag2b8G4oWEI7bH3UETY4aPFcqdYkC/qWkt/NrBISD0g76UXSo46ppxQ17Bel5jK3fx3G+kXvHi+9h2BjTqegMDVm8+PrTt0NdK3M8xbGB9Z1Ylpv235qwsQljE9zVnq5xYsgP0xJ/2WHItoX7trBqGSqd6ANUQ1LzaO7ALaKsFSktFnep/INi+Y6INNKOYUSHjQeGskuRV+71PQqAtV61KuQAt8GDo8PCILPAoKFikQcT4say0aijGJE1yqT5kvWqf6lP9+yHvSy4Ja3EpV0Rd9erf+4v3bsWOebUhaPkODQFaPJeRtiDtMTPF7fPN3pJXaHQ5oeAh8ZZ2YA/DxpBlaO1sv72/YlK5Y0iZB9o2floauUtr2fYVoSOVTLZ5xOfWhWmJZFeAPYeZ03Hjlt9Ars8W/vur5weqgEhvLkEmsQvSHm2exkolYgCrmwjCATNUJGcjZQmNqQYjYEGKN8YMLuK9jH8DB+PwAZgrEKN/W4gLi,iv:eMSGqdCF6+QeHIas8Bp2V7IEQiFZXTY+R6SBTZV+F4o=,tag:Cna/FRqH+tC2P5hDYZRkxg==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBGZnRwc2trU1lQbThaMDVq
-            M1ozVlZNb2FDN3loLzdVZ1Vvb0h4aW5OV2lJCnRqajFBRjNQUHVRbU5TNklOQ2pZ
-            b2Y1VkU2Y0tOd1hEK1dpaGF3alFycVkKLS0tIDBZdmhSb2Y0UE02QW81QWdaWDk3
-            ZGVQMUxLWlhvZUwvc21nc0U2QUd3TkUK0HScQDbWTZGkkXvgcjYN01w7lBBrTES+
-            R39uVdn+UaunSQ2lvDU7kEI+PzgzpSxMpIUcKIJUK5R5d2kTCNJw/Q==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA3alFRZnE0eXhEYUJYVkpP
+            M2F6S3ZSbDVYRXlDVC80OFZSdk12VEYveGswCnMrbG04UnpqNER0YkoyRlk1U1JO
+            dndkdXJQbmdoemdjblFXVGp0ekVWdTQKLS0tIGNqbGcvV281RlpVc0wxS1J5OWd5
+            c1d2M3AwVnFxRklNM1N1RllNZGZBQVkKXTCMU68cfpyON/andkNJ3O3MBoPbS9HQ
+            2e1rRcy9Th8uKZV3ZswHeWGMZ9q0+0fA4IaxB3g9p1L3+O9jCjBNZA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1w80auv3csedkn7dnx0dhkf09xuhgaughwngsrcs5w65u9m2m5qlqwck6f2
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-03T23:28:28Z"
-    mac: ENC[AES256_GCM,data:mf3qLATwSOTeY2zS7BP8aZ843ZIRUsAvl00Vw8tNldwKdiU8hxDjRyciBo/l/c6JdLdgoZvUK9gXIV/+rjhHtOUxCgCRzmYhEiZKYvQYrEEAxLALQysv6ARXICoNoMNvAhpmM1Q2AEhMwrML3F5rL3WpQRJ5dIVLccv2il+q+JM=,iv:VYZEshashO/GDPG4j0QZmMJ49lUN0F8D3dqZtO/6ZBQ=,tag:wkgscOjGyWPIvIfZ4zOx0A==,type:str]
+    lastmodified: "2026-12-04T08:46:33Z"
+    mac: ENC[AES256_GCM,data:hPYhpTUCNNb3+tfw9/1eA5HNHc7MDpgURgGYJBFEEXiTv92MTl2hBTo6mka4ODQarKppNzalHYrjcjeYPFVWlKqgfJpjcxSpONpk3LMZyP4jwi/ftNGoISgGFxLIe91bnN12NwX5OntyHLiRKWZOOAySgmwrwGrlWmXKVx9XlrI=,iv:wLsyD8+s8BPecMErZsnIqqAnEiHjm2Txwv4/JzUaCZs=,tag:L0wjaG7M4kDmufeW4h6dDA==,type:str]
     version: 3.13.3
