@@ -39,20 +39,17 @@ spec:
           value: allauth.socialaccount.providers.openid_connect
         - name: PAPERLESS_SOCIAL_AUTO_SIGNUP
           value: "true"
-        # On every SSO login: set the user's Paperless groups to the existing
         # Paperless groups whose names are in the "groups" claim (others are removed)
         - name: PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS
           value: "true"
         # On every SSO login: superuser + staff if the claim has this group,
-        # revoked otherwise (also for the last admin). Lockout recovery:
-        #   kubectl -n paperless exec -it deploy/paperless -- python3 manage.py createsuperuser
         - name: PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP
           value: paperless-admins
-        # Step 2, after linking existing accounts to SSO:
-        # - name: PAPERLESS_DISABLE_REGULAR_LOGIN
-        #   value: "true"
-        # - name: PAPERLESS_REDIRECT_LOGIN_TO_SSO
-        #   value: "true"
+        # After linking existing accounts to SSO:
+        - name: PAPERLESS_DISABLE_REGULAR_LOGIN
+          value: "true"
+        - name: PAPERLESS_REDIRECT_LOGIN_TO_SSO
+          value: "true"
       extraEnvFrom:
         - secretRef:
             name: paperless-oidc
