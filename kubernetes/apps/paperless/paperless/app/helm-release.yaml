@@ -19,7 +19,7 @@ spec:
     fullnameOverride: paperless
 
     paperless:
-      url: https://paperless.apps.sleepfox.ru
+      url: https://paperless.sleepfox.ru
       ocrLanguage: eng+rus+srp+srp_latn
       extraEnv:
         - name: PAPERLESS_ALLOWED_HOSTS
@@ -31,8 +31,32 @@ spec:
         # tesseract packs for languages not shipped in the image
         - name: PAPERLESS_OCR_LANGUAGES
           value: rus srp srp-latn
+        # TLS ends at Cloudflare / int-gw; trust their X-Forwarded-Proto
+        - name: PAPERLESS_PROXY_SSL_HEADER
+          value: '["HTTP_X_FORWARDED_PROTO", "https"]'
+        # SSO via authentik
+        - name: PAPERLESS_APPS
+          value: allauth.socialaccount.providers.openid_connect
+        - name: PAPERLESS_SOCIAL_AUTO_SIGNUP
+          value: "true"
+        # On every SSO login: set the user's Paperless groups to the existing
+        # Paperless groups whose names are in the "groups" claim (others are removed)
+        - name: PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS
+          value: "true"
+        # On every SSO login: superuser + staff if the claim has this group,
+        # revoked otherwise (also for the last admin). Lockout recovery:
+        #   kubectl -n paperless exec -it deploy/paperless -- python3 manage.py createsuperuser
+        - name: PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP
+          value: paperless-admins
+        # Step 2, after linking existing accounts to SSO:
+        # - name: PAPERLESS_DISABLE_REGULAR_LOGIN
+        #   value: "true"
+        # - name: PAPERLESS_REDIRECT_LOGIN_TO_SSO
+        #   value: "true"
+      extraEnvFrom:
+        - secretRef:
+            name: paperless-oidc
 
-    # CloudNativePG cluster from cnpg-cluster.yaml (secret <cluster>-app is created by CNPG)
     database:
       mode: external
       external:
@@ -45,7 +69,6 @@ spec:
     postgresql:
       enabled: false
 
-    # chart built-in Valkey; only a Celery broker/cache, no need to persist
     valkey:
       enabled: true
       standalone:
@@ -60,8 +83,6 @@ spec:
         enabled: true
         existingClaim: paperless-media
 
-    # Start as root so s6-init can apt-install PAPERLESS_OCR_LANGUAGES,
-    # then it drops to USERMAP_UID/GID (1000) for the app processes.
     podSecurityContext:
       runAsUser: 0
       runAsGroup: 0
@@ -70,6 +91,5 @@ spec:
       allowPrivilegeEscalation: false
       capabilities: null
 
-    # routing is done by http-route.yaml
     gateway:
       enabled: false

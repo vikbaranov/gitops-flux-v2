@@ -6,8 +6,11 @@ spec:
   parentRefs:
     - name: int-gw
       namespace: cilium-system
+    - name: ext-gw
+      namespace: cilium-system
   hostnames:
     - paperless.apps.sleepfox.ru # LAN via int-gw
+    - paperless.sleepfox.ru      # internet via cloudflared -> ext-gw
   rules:
     - backendRefs:
         - name: paperless
