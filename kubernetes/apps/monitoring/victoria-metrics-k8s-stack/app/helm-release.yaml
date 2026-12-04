@@ -119,6 +119,8 @@ spec:
         extraArgs:
           http.pathPrefix: /
           external.url: https://grafana.apps.sleepfox.ru
+          # fully URL-encoded for Telegram HTML; {{"{{"}} escapes chart tpl
+          external.alert.source: 'explore?left=%7B%22datasource%22%3A%22VictoriaMetrics%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22expr%22%3A{{"{{"}} .Expr|jsonEscape|queryEscape {{"}}"}}%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22{{"{{"}} .ActiveAt.UnixMilli {{"}}"}}%22%2C%22to%22%3A%22now%22%7D%7D'
         resources:
           requests:
             cpu: 10m
@@ -180,6 +182,44 @@ spec:
               - bot_token_file: /etc/vm/secrets/alertmanager-telegram/bot_token
                 chat_id: -855473772
                 send_resolved: true
+                parse_mode: HTML
+                message: '{{ template "telegram.message" . }}'
+      templateFiles:
+        telegram.tmpl: |
+          {{ define "tg.esc" }}{{ . | reReplaceAll "&" "&amp;" | reReplaceAll "<" "&lt;" | reReplaceAll ">" "&gt;" }}{{ end }}
+
+          {{ define "tg.where" -}}
+          {{ if not (or .Labels.namespace .Labels.node) }}{{ with .Labels.instance }}<code>{{ . }}</code>{{ end }}{{ end }}
+          {{- with .Labels.namespace }}<code>{{ . }}</code>{{ end }}
+          {{- with .Labels.pod }} / <code>{{ . }}</code>{{ end }}
+          {{- with .Labels.container }} ({{ . }}){{ end }}
+          {{- with .Labels.deployment }} / deploy <code>{{ . }}</code>{{ end }}
+          {{- with .Labels.statefulset }} / sts <code>{{ . }}</code>{{ end }}
+          {{- with .Labels.daemonset }} / ds <code>{{ . }}</code>{{ end }}
+          {{- with .Labels.job_name }} / job <code>{{ . }}</code>{{ end }}
+          {{- with .Labels.persistentvolumeclaim }} / pvc <code>{{ . }}</code>{{ end }}
+          {{- with .Labels.mountpoint }} <code>{{ . }}</code>{{ end }}
+          {{- with .Labels.node }} node <code>{{ . }}</code>{{ end }}
+          {{- end }}
+
+          {{ define "tg.alert" -}}
+          • <b>{{ template "tg.esc" (or .Annotations.summary .Labels.alertname) }}</b>
+          {{ template "tg.where" . }}
+          {{ with .Annotations.description }}<i>{{ template "tg.esc" . }}</i>
+          {{ end -}}
+          <a href="{{ .GeneratorURL }}">Graph</a>{{ with .Annotations.runbook_url }} · <a href="{{ . }}">Runbook</a>{{ end }}
+          {{ end }}
+
+          {{ define "telegram.message" -}}
+          {{ if eq .Status "firing" }}{{ if eq .CommonLabels.severity "critical" }}🔴{{ else }}🟠{{ end }} <b>FIRING</b>{{ else }}✅ <b>RESOLVED</b>{{ end }} · <b>{{ .CommonLabels.alertname }}</b>
+          {{ range .Alerts.Firing }}
+          {{ template "tg.alert" . }}{{ end }}
+          {{- if and .Alerts.Resolved (eq .Status "firing") }}
+          ✅ Resolved: {{ len .Alerts.Resolved }}{{ end }}
+          {{- if eq .Status "resolved" }}{{ range .Alerts.Resolved }}
+          • {{ template "tg.esc" (or .Annotations.summary .Labels.alertname) }}
+          {{ template "tg.where" . }}{{ end }}{{ end }}
+          {{- end }}
 
     defaultDashboards:
       sources:
